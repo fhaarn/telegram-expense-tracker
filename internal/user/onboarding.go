@@ -50,6 +50,7 @@ const Help = `🧾 Expense tracker help
 📋 Commands
 • /bulk — Resume a batch or see bulk-entry instructions
 • /today — Today's expenses and category totals
+• /week — This week expenses and category totals
 • /month — This month's total and category breakdown
 • /export — Excel report for this month
 • /export YYYY-MM-DD YYYY-MM-DD — Excel report for a date range
