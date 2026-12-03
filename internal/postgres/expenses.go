@@ -8,10 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jackc/pgx/v5"
 	"telegram-expense-tracker/internal/category"
 	"telegram-expense-tracker/internal/parser"
 	"telegram-expense-tracker/internal/user"
+
+	"github.com/jackc/pgx/v5"
 )
 
 type expenseDraft struct {
@@ -119,7 +120,7 @@ func HandleExpense(ctx context.Context, tx pgx.Tx, uid int64, name, timezone str
 		return r, nil
 	}
 	cmd := strings.SplitN(text, "@", 2)[0]
-	if cmd == "/today" || cmd == "/month" || cmd == "/recent" {
+	if cmd == "/today" || cmd == "/month" || cmd == "/recent" || cmd == "/week" {
 		return expenseReport(ctx, tx, uid, strings.TrimPrefix(cmd, "/"), today, 0)
 	}
 	var did int64

@@ -3,13 +3,14 @@ package postgres
 import (
 	"context"
 	"fmt"
-	"github.com/jackc/pgx/v5"
 	"math/big"
 	"strings"
 	"telegram-expense-tracker/internal/category"
 	"telegram-expense-tracker/internal/parser"
 	"telegram-expense-tracker/internal/user"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 )
 
 // Numeric aggregates may exceed int64 even though each expense does not.
@@ -36,6 +37,13 @@ func expenseReport(ctx context.Context, tx pgx.Tx, uid int64, kind, today string
 		d, _ := time.Parse("2006-01-02", today)
 		start = d.Format("2006-01") + "-01"
 		end = time.Date(d.Year(), d.Month()+1, 0, 0, 0, 0, 0, time.UTC).Format("2006-01-02")
+	}
+	if kind == "week" {
+		d, _ := time.Parse("2006-01-02", today)
+		offset := (int(d.Weekday()) + 6) % 7
+		monday := d.AddDate(0, 0, -offset)
+		start = monday.Format("2006-01-02")
+		end = monday.AddDate(0, 0, 6).Format("2006-01-02")
 	}
 	if kind == "recent" {
 		start = "1900-01-01"
